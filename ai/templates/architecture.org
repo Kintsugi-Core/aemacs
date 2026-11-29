@@ -10,8 +10,15 @@
 * System Context & Topologies
 [Definition of what is IN scope and OUT of scope. Map the boundaries to external systems, repositories, or runtime environments (e.g., eBPF Kernel space, WASM/WASI container, Cloud Workload). Define the exact topology.]
 
+* Verified Dependency Currency & Cross-Target Compatibility Matrix
+[MANDATORY LIVE VERIFICATION — ZERO TRAINING-MEMORY VERSION GUESSING! Before writing a single version number, Bob MUST query current latest stable releases via `search_web` (or live registry CLI) and verify cross-target compatibility (finding the highest CVE-free, non-deprecated version jointly supported across all coupled platforms/plugins, AND explicitly banning `@Deprecated` / `#[deprecated]` sub-APIs, classes, or methods within those versions!). Record every primary runtime, compiler, framework, and native plugin in this table:]
+| Package / Toolchain | Verified Stable Version | Release Date | Coupled Target / Peer Constraint | Verification Source |
+|---------------------+-------------------------+--------------+----------------------------------+---------------------|
+| [e.g., crate / pkg] | [live-verified X.Y.Z]   | [YYYY-MM]    | [e.g., Android + Windows parity] | [Registry / Release]|
+
 * Interface & API Contracts
-[Strict definition of how this module communicates with the outside world. Define exact protocols (e.g., gRPC, REST, IPC), port bindings, or event channels. No ambiguous connections.]
+[Strict definition of how this module communicates with the outside world and across internal language/runtime boundaries. Define exact protocols (e.g., gRPC, REST, IPC), port bindings, or event channels.
+CANONICAL IN-REPO POLYGLOT / FFI CONTRACT RULE: Whenever components cross a language, kernel, or runtime boundary (`FFI`, `JNI`/`JSI`, `TurboModules`, `WinRT`, `WASM/WASI`, `eBPF`), you MUST designate ONE canonical machine-checked contract file inside the project repository (e.g., `UniFFI` `.udl`/proc-macro crate, `#[cxx::bridge]`, WASI `.wit`, React Native Codegen `Native*Spec`, `#![no_std]` `#[repr(C)]` common crate, or shared closed `Malli`/`.edn` contract schema) specifying exact method names, field casing, memory/ownership semantics, and an exhaustive structured error-code enum (`"ERR_*"`). Prose-only cross-language handshakes are strictly forbidden.]
 
 * Core Data Contracts & Schemas
 [The physical shape of the data. You MUST enforce strict typing here. Define explicit structs, Parquet schemas, Clojure specs (deps.edn/re-frame DB shape), or strictly typed Python/Pandas DataFrames. Ban all implicit casting.]
@@ -25,8 +32,11 @@
 * Fail-Fast & Error Handling Boundaries
 [How does the system crash safely? Define explicit Segfault boundaries, panic conditions, and error-propagation rules. The system must not swallow errors silently. Define fallback behavior or dead-letter queues.]
 
-* Security, Trust & Validation Zones
-[Define where data is untrusted and how it is validated. Specify hashing mechanics, cryptographic requirements, or injection-prevention measures at the system boundaries.]
+* Security, Trust, Supply-Chain & SBOM
+[Define where data is untrusted and how it is validated. Specify hashing mechanics, cryptographic requirements, and injection-prevention measures at system boundaries. MANDATORY SUPPLY-CHAIN & SBOM CONTRACT: Every project MUST commit deterministic lockfiles and provide an executable repository script `scripts/generate_sbom.sh` emitting a reproducible `CycloneDX v1.6 JSON` Software Bill of Materials (`build/sbom/*.cdx.json`) plus `THIRD_PARTY_NOTICES.md`, verified in CI against `osv-scanner` / `npm audit` / `cargo audit` (0 High/Critical advisories).]
+
+* Offline Sandbox Build & Cache Contract
+[Define the exact offline build, lint, and test commands that implementation agents execute inside air-gapped sandboxes after the initial host dependency warmup (`WP-002`), using workspace-writable cache directories where required (e.g., `GRADLE_USER_HOME="$PWD/.gradle-home"`, `CLJ_CONFIG=.clj-config`, `CLJ_CACHE=.cpcache`, `GITLIBS=.gitlibs`, `--offline`, `--locked`).]
 
 * Telemetry & Observability
 [How is the system's pulse measured? Define the required tracing (e.g., OpenTelemetry), eBPF probe attachment points, logging contracts, and critical metrics to monitor in production.]

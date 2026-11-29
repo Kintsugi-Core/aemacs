@@ -1,0 +1,31 @@
+#+SEQ_TODO: DRAFT(d) | APPROVED(a) NEEDS_REVISION(r)
+#+CATEGORY: UX_Accessibility_Audit
+#+TITLE: [System/Feature Name] UX & WCAG 2.2 AA Accessibility Audit
+#+AUTHOR: Proctor-Auditor Kallista
+#+DATE: [Current Date]
+
+* Audit Gate Verdict
+- *Overall Gate Status:* [APPROVED | APPROVED_WITH_MINOR_NOTES | NEEDS_REVISION]
+- *Audited Artifacts / Targets:* [e.g., docs/02_requirements.org, docs/02b_ui_design_spec.org, or UI source files]
+- *Executive Summary:* [1-3 concise sentences stating whether downstream architecture/release may proceed or which BLOCKER/MAJOR defects must be fixed in 02b_ui_design_spec.org / UI code first.]
+
+* WCAG 2.2 AA Mathematical Contrast Verification
+[Independently compute luminance contrast ratios for every foreground/background pair. Normal text MUST achieve >= 4.5:1; large text (>= 18pt / 14pt bold) and non-text interactive UI boundaries MUST achieve >= 3.0:1.]
+| Token / Element Pair | Foreground Hex | Background Hex | Computed Ratio | Min Required | Pass / Fail |
+|----------------------+----------------+----------------+----------------+--------------+-------------|
+| [e.g., Body on Card] | [#1E241E]      | [#FFFDF9]      | [15.4:1]       | [4.5:1]      | [PASS]      |
+
+* Touch-Target, Keyboard/IME, Safe-Area & Responsive Layout Audit
+- *Hit-Target Geometry (`>= 48x48 dp` Mobile / `>= 44x44 pt` Desktop):* [Pass/Fail + specifics]
+- *Soft Keyboard (`IME`) & Scroll Ergonomics:* [Verify focused inputs never hide behind the keyboard and navigation chrome does not crush viewport height]
+- *Responsive Portrait / Landscape / Desktop Split-Panes:* [Verify zero clipped text/legends, clean rail transitions, and display-cutout/safe-area compliance]
+
+* Interactive State, Motion & Anti-Dark-Pattern Check
+- *Pristine vs. Touched Validation:* [Verify untouched inputs NEVER display premature red error states]
+- *Non-Color State Clarity & Screen-Reader Semantics:* [Verify active/selected/disabled states do not rely solely on color]
+- *Motion Safety:* [Verify `prefers-reduced-motion` / OS reduce-motion gating]
+
+* Prioritized Findings & Exact Remediation Table
+| Finding ID | Severity [BLOCKER / MAJOR / MINOR] | Target File & Section | Concrete Defect | Exact Required Fix |
+|------------+------------------------------------+-----------------------+-----------------+--------------------|
+| [AUD-001]  | [NONE / MINOR / MAJOR / BLOCKER]   | [Section / Component] | [Description]   | [Deterministic fix]|

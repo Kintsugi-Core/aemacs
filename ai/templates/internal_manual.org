@@ -1,0 +1,22 @@
+#+SEQ_TODO: DRAFT(d) | FINAL(f)
+#+CATEGORY: Internal_Manual
+#+TITLE: [System/Project Name] Internal Maintainer & Architecture Handbook
+#+AUTHOR: Scribe Veridian
+#+DATE: [Current Date]
+
+* System Overview & Core Capabilities
+[Concise architectural and functional summary of the system as implemented.]
+
+* Module & Directory Map
+| Path / Namespace | Layer / Role | Key Responsibilities & Invariants |
+|------------------+--------------+-----------------------------------|
+| [e.g., src/...]  | [Core/Shell] | [Pure domain logic / Native port] |
+
+* Core Workflows, State Machines & Data Contracts
+[Walkthrough of primary runtime data flows, persistence schemas, and cross-language/FFI contracts.]
+
+* Offline Sandbox Build, Lint, Test & SBOM Operations
+[Exact, copy-pasteable commands for compiling, linting, running unit/property tests offline, and regenerating the CycloneDX 1.6 SBOM.]
+
+* Operational Troubleshooting & Maintainer Runbook
+[Known platform quirks, cache warmup procedures, diagnostic checks, and recovery steps.]

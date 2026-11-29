@@ -35,7 +35,7 @@ This document derives the concrete requirements for [Feature Name] from =product
 [Description]
 ** Non-Functional Requirements
 *** NFR-001 [Title]
-[Description]
+[Description — NEVER hardcode guessed dependency version numbers here; ALWAYS include explicit NFRs for (a) Live Dependency Currency & Zero Deprecated/High-CVE Packages at Build Time and (b) Automated Reproducible CycloneDX 1.6 JSON SBOM & Third-Party License Attribution.]
 
 * Responsibility Matrix
 | Actor     | Responsibility |

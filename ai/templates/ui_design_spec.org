@@ -1,0 +1,36 @@
+#+SEQ_TODO: DRAFT(d) | FINAL(f)
+#+CATEGORY: UI_Design
+#+TITLE: [System/Feature Name] UI, Visual & Interaction Design Specification
+#+AUTHOR: Magos Pixelis
+#+DATE: [Current Date]
+
+* Design Direction & Aesthetic Split
+[Define the overarching visual language with zero vague buzzwords. Explicitly separate (a) Window, Card, Control & Navigation Surface Chrome (e.g., modern tonal elevation, hairline vs. borderless rules) from (b) Hero Illustrations, Procedural Vector Art, Custom Icons & Shaders (e.g., crisp cel-shading, die-cut halos, or GPU shader passes). Explicitly ban nested heavy border-boxes unless structurally justified.]
+
+* Color Palette & WCAG 2.2 AA Contrast Matrix
+[Every semantic color token MUST be finalized as an exact hex/sRGB value and verified against its paired foreground/background for WCAG 2.2 AA compliance (>= 4.5:1 for normal text, >= 3.0:1 for large text >= 18pt bold and interactive UI boundaries). Zero "TBD" colors.]
+| Semantic Token | Hex / sRGB | Paired Text / Surface Hex | Contrast Ratio | Usage Scope & Constraints |
+|----------------+------------+---------------------------+----------------+---------------------------|
+| [e.g., canvas] | [#FAF6EE]  | [#1E241E]                 | [>= 12.0:1]    | [Root screen background]  |
+
+* Typography, Spatial Rhythm, Radii & Elevation Tokens
+[Define the exact 4-pt / 8-pt spatial scale, font scale (size, line-height, weight, letter-spacing), corner-radius tokens (squircles, pills, inputs), border widths (0px / 1px hairline vs. hero ink), and ambient elevation/shadow tokens.]
+
+* Responsive Breakpoints & Multi-Pane Layout Grid
+[Define deterministic, zero-allocation layout modes across all target viewports (phone portrait, phone landscape, tablet, desktop/windowed). Specify navigation chrome placement (e.g., bottom bar vs. compact 72dp left icon rail vs. wide rail), split-pane column ratios, scroll-container ownership, display-cutout / safe-area insets, and soft-keyboard (`IME`) avoidance + auto-scroll behavior.]
+| Layout Mode | Viewport Trigger | Navigation Chrome | Content Grid / Split-Pane Topology | Safe-Area & Keyboard Rules |
+|-------------+------------------+-------------------+------------------------------------+----------------------------|
+| [Mode ID]   | [Width/Aspect]   | [Bar / Rail spec] | [Column counts & width ratios]     | [Inset & scroll behavior]  |
+
+* Component & Interactive State Matrix
+[Define visual and behavioral rules for every interactive component across ALL states. CRITICAL UX INVARIANT: Form inputs MUST NOT render destructive red validation borders or error messages while untouched (`pristine`)—trigger validation visuals only after `touched`/`blur` or explicit submit attempt!]
+| Component | Default / Pristine | Hover / Pressed | Active / Selected | Focused / Keyboard-Open | Disabled | Validation Error (Touched/Submit Only) |
+|-----------+--------------------+-----------------+-------------------+-------------------------+----------+----------------------------------------|
+| [Widget]  | [Tokens]           | [Tokens]        | [Tokens + indicator] | [Focus ring + scroll] | [Tokens] | [Error tokens]                         |
+
+* Vector Art, Procedural Layers, Shaders & Launcher Icon Geometry
+[Specify exact coordinate systems (`viewBox`), stroke-width invariants, procedural layer composition pools, native compositor / 60–120 FPS animation constraints (`useNativeDriver: true` or WGSL shaders, zero main-thread frame drops, zero `<feGaussianBlur>` where forbidden), and platform launcher icon geometry (e.g., Android Adaptive Icon `108x108 dp` canvas with `66x66 dp` safe zone + monochrome layer, Desktop/MSIX multi-resolution tiles).]
+
+* Domain Visual-Safety & Accessibility Invariants
+[1. Domain Visual Safety: Ensure no illustration, icon, or chart visual misleads users into unsafe domain practices.
+ 2. Ergonomics & A11y: Enforce minimum hit targets (`>= 48x48 dp` Android / `>= 44x44 pt` Desktop/iOS), non-color-only state indicators, screen-reader labels, text-overflow/wrapping resilience (zero clipped chart legends or badges!), and `prefers-reduced-motion` gating.]

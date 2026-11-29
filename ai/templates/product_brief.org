@@ -31,7 +31,7 @@
 [List the MAS team members: Freut, Bob, Don, Kairon/Karl and their responsibilities.]
 
 * Frozen product decisions
-[List D1, D2, D3... Constraints and decisions that are no longer open for debate.]
+[List D1, D2, D3... Constraints, target platforms, and architectural capabilities that are no longer open for debate. STRICT VERSION RULE: NEVER pin concrete library, SDK, or framework version numbers from memory here—express capability and security posture only (e.g., "Current latest stable React Native New Architecture without security advisories"); live dependency version verification belongs exclusively to Bob in 03_architecture.org.]
 
 * Scope
 ** In scope

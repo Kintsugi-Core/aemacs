@@ -162,14 +162,12 @@ PROFILE_MAP: Final[Mapping[str, str]] = {
 
 STRATEGIC_ARTIFACT_CONTRACTS: Final[Mapping[str, ArtifactContract]] = {
     "kaelthas": {
-        "upstream_inputs": ("README.md / README.org (if present)", "Existing docs/ context"),
+        "upstream_inputs": ("docs/00_project_vision_and_seed.org (if present)", "README.*"),
         "output_targets": ("docs/01_product_brief.org",),
         "templates": ("templates/product_brief.org",),
         "instructions": (
-            "Clarify vision, scope, frozen product decisions, and risks with the user. "
-            "Once aligned (or when asked to draft/update the brief), you MUST write the complete "
-            "Org-Mode specification directly to `docs/01_product_brief.org` (or `docs/<epic>/01_product_brief.org` "
-            "if scoped to a sub-epic) using `write_file` / `edit_file`, strictly following the template below."
+            "Clarify vision, scope, frozen product decisions, and risks (strict Version Firewall: never pin library versions in `01_product_brief.org`). "
+            "Write the complete Org-Mode specification directly to `docs/01_product_brief.org` via `write_file` / `edit_file`, following the template below."
         ),
     },
     "freut": {
@@ -177,40 +175,49 @@ STRATEGIC_ARTIFACT_CONTRACTS: Final[Mapping[str, ArtifactContract]] = {
         "output_targets": ("docs/02_requirements.org",),
         "templates": ("templates/requirements.org",),
         "instructions": (
-            "First inspect `docs/01_product_brief.org` via `bat` / `read_file`. "
-            "Interrogate ambiguities, surface hidden assumptions, and derive deterministic functional/non-functional "
-            "requirements and GIVEN/WHEN/THEN acceptance criteria. Persist the resulting specification directly to "
-            "`docs/02_requirements.org` using `write_file` / `edit_file`, strictly following the template below."
-        ),
-    },
-    "bob": {
-        "upstream_inputs": ("docs/01_product_brief.org", "docs/02_requirements.org"),
-        "output_targets": ("docs/03_architecture.org", "docs/04_work_packages.org"),
-        "templates": ("templates/architecture.org", "templates/work_packages.org"),
-        "instructions": (
-            "First inspect `docs/01_product_brief.org` and `docs/02_requirements.org` via `bat` / `read_file`. "
-            "1. Design the concrete system topology, strict data/type schemas, functional purity boundaries, and "
-            "security invariants, and write them directly to `docs/03_architecture.org` via `write_file` / `edit_file`.\n"
-            "2. Once the architecture is solid/approved, decompose it into isolated, artisan-assigned Org-Mode work "
-            "packages (including mandatory test packages for `/don`) and write them directly to `docs/04_work_packages.org`."
-        ),
-    },
-    "veridian": {
-        "upstream_inputs": ("docs/01_product_brief.org", "docs/02_requirements.org", "docs/03_architecture.org"),
-        "output_targets": ("docs/*.org", "README.md"),
-        "templates": (),
-        "instructions": (
-            "Author and maintain clear, structured Org-Mode or Markdown documentation on disk in `docs/` "
-            "using `write_file` / `edit_file`. Never modify implementation source code."
+            "Build strictly on `docs/01_product_brief.org` via `bat`. Derive deterministic functional/non-functional requirements "
+            "and GIVEN/WHEN/THEN acceptance criteria in `docs/02_requirements.org` following the template below."
         ),
     },
     "magos": {
-        "upstream_inputs": ("docs/01_product_brief.org", "docs/02_requirements.org"),
-        "output_targets": ("docs/ui_design_spec.org",),
-        "templates": (),
+        "upstream_inputs": ("docs/02_requirements.org", "docs/01_product_brief.org"),
+        "output_targets": ("docs/02b_ui_design_spec.org",),
+        "templates": ("templates/ui_design_spec.org",),
         "instructions": (
-            "Define grid-aligned UI layouts, shader/cel-shading visual rules, color tokens, and interaction states. "
-            "When a UI design specification is finalized, persist it to `docs/ui_design_spec.org` via `write_file` / `edit_file`."
+            "Build primarily on `docs/02_requirements.org`. Define deterministic WCAG 2.2 AA color tokens, spatial/radius tokens, "
+            "responsive layouts, interactive state matrices, and vector/shader/icon geometry in `docs/02b_ui_design_spec.org` following the template below."
+        ),
+    },
+    "kallista": {
+        "upstream_inputs": ("docs/02_requirements.org", "docs/02b_ui_design_spec.org (or UI source files)"),
+        "output_targets": ("docs/02c_ux_accessibility_audit.org",),
+        "templates": ("templates/ux_accessibility_audit.org",),
+        "instructions": (
+            "Audit UI designs/code against `WCAG 2.2 AA` contrast (`>= 4.5:1`), hit-target geometry (`>= 48dp / 44pt`), keyboard/IME ergonomics, "
+            "pristine-input state rules, and Reduce Motion compliance in `docs/02c_ux_accessibility_audit.org` following the template below."
+        ),
+    },
+    "bob": {
+        "upstream_inputs": (
+            "PASS 1 (Architecture): docs/02_requirements.org + docs/02b_ui_design_spec.org (when UI in scope)",
+            "PASS 2 (Work Packages): docs/03_architecture.org",
+        ),
+        "output_targets": ("docs/03_architecture.org (Pass 1 ONLY)", "docs/04_work_packages.org (Pass 2 ONLY)"),
+        "templates": ("templates/architecture.org", "templates/work_packages.org"),
+        "instructions": (
+            "STRICT TWO-PASS SEPARATION: In Pass 1 (Architecture), read `docs/02_requirements.org` and `docs/02b_ui_design_spec.org` (if UI is in scope), "
+            "verify live latest stable versions via `search_web`, ban `@Deprecated`/`#[deprecated]` APIs, write ONLY `docs/03_architecture.org`, and STOP! "
+            "In Pass 2 (once `docs/03_architecture.org` exists and Work Packages are requested), build on `docs/03_architecture.org` to schedule Execution Artisans "
+            "(`1 WP = 1 Profile`, `golem` for code-level API docs, `vala`/`skeek` for CI/SBOM, `don` for testing) in `docs/04_work_packages.org`."
+        ),
+    },
+    "veridian": {
+        "upstream_inputs": ("docs/03_architecture.org", "docs/02_requirements.org", "docs/02b_ui_design_spec.org (if present)"),
+        "output_targets": ("docs/05_internal_manual.org (static internal)", "README.md / USER_GUIDE.md / docs/tutorials/*.md (dynamic external Markdown)"),
+        "templates": ("templates/internal_manual.org",),
+        "instructions": (
+            "Use `internal_manual.org` for internal maintainer handbooks (`docs/05_internal_manual.org`), and use dynamic, unconstrained Markdown "
+            "for external user-facing manuals, tutorials, and `README.md` (`@golem` handles inline code/API docstrings). Never modify source code."
         ),
     },
 }
@@ -312,12 +319,23 @@ def build_execution_and_handoff_section(slug: str, agent_type: str, runtime_pref
             "(Focus on high-level design, user stories, formal data contracts, and work-package decomposition. "
             "Never write `.rs`/`.clj`/`.py`/`.hs`/`.go` implementation code, MUST persist `.org` specs in `docs/`.)\n"
         )
+        post_write_rule: str = (
+            "\n## Mandatory Post-Write Console Output Contract (STRICT NO-ECHO / 1-TURN LIMIT!)\n"
+            "- **CRITICAL:** Once you have written or updated an `.org` file on disk (`docs/*.org`), you are **STRICTLY FORBIDDEN** "
+            "from summarizing, echoing, or walking through the `.org` file's chapters, requirements, or work packages in the chat console "
+            "(never run multi-turn summary loops!).\n"
+            "- Conclude in **ONE single, compact console message** reporting ONLY:\n"
+            "  1. **What was done:** Exact `.org` file path(s) written/updated and high-level item/WP count.\n"
+            "  2. **Problems & brief solutions:** Any architectural or domain hurdles encountered and how you solved them (`1–2` sentences each).\n"
+            "  3. **Open questions:** Concise list of genuine unresolved decisions (if extensive, point directly to the exact heading/section in the `.org` file instead of dumping them into chat).\n"
+        )
         if not contract:
             return (
                 f"{base_mode}\n"
                 "## Artifact Persistence Rule (`docs/*.org`)\n"
                 "- When asked to produce or update a plan, audit, release checklist, or configuration blueprint, "
                 "persist it cleanly inside `docs/` as an `.org` file using `write_file` / `edit_file`.\n"
+                f"{post_write_rule}"
             )
 
         inputs_str: str = ", ".join(f"`{p}`" for p in contract["upstream_inputs"])
@@ -328,6 +346,7 @@ def build_execution_and_handoff_section(slug: str, agent_type: str, runtime_pref
             f"- **Upstream Inputs to Read First:** {inputs_str}",
             f"- **Canonical Output File(s) to Write/Update on Disk:** {outputs_str}",
             f"- **Execution Rule:** {contract['instructions']}",
+            post_write_rule.strip(),
         ]
         for tpl_rel in contract["templates"]:
             tpl_name: str = os.path.basename(tpl_rel)

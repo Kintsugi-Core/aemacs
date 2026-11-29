@@ -5,10 +5,16 @@
 #+DATE: [Current Date]
 
 * Purpose
-This document translates the frozen architecture into artisan-ready, highly isolated work packages. It strictly drives work ordering, dependency control, owner clarity, language purity, and mandatory profile loading.
+This document translates the frozen architecture (`docs/03_architecture.org`) into artisan-ready, highly isolated execution work packages. It strictly drives work ordering, dependency control, single-language specialist ownership, and single-profile discipline (`1 WP = 1 Active Profile`).
 
 * Execution Order
-[A chronologically numbered list of all packages. e.g., 1. =WP-001= Python ingestion...]
+[A chronologically numbered list of all packages. MANDATORY PIPELINE TOPOLOGY:
+- *Greenfield Projects (or when adding new external dependencies):*
+  1. `WP-001`: Complete Runnable Multi-Target Skeleton & `scripts/warm_and_audit_deps.sh` (all build manifests, entrypoints, wrapper scripts, and minimal compilable Hello-World shell BEFORE any feature code).
+  2. `WP-002`: `[HOST_WARMUP]` Online Dependency Fetch, Security/Deprecation Audit & Offline Cache Lock (`:owner: host-warmup`, explicit halt checkpoint so the human architect runs `./scripts/warm_and_audit_deps.sh` once on the host—verifying `0` CVEs/deprecations and locking offline caches).
+  3. `WP-003..WP-N`: Feature, Native-Adapter, Testing, Mandatory `scripts/generate_sbom.sh` (`CycloneDX 1.6 JSON` + `THIRD_PARTY_NOTICES.md`) & CI Gates—every coding WP MUST execute real offline compilation (`0` deprecation warnings) in its Acceptance Criteria!
+- *Incremental Upgrade Waves (already-built & cache-warmed repository with zero new external dependencies):*
+  Skip greenfield `WP-001`/`WP-002` and start directly with incremental feature, adapter, testing, and SBOM-refresh WPs!]
 
 * Dependency Graph
 | Work Package | Depends on | Why |
@@ -17,24 +23,33 @@ This document translates the frozen architecture into artisan-ready, highly isol
 | [WP-ID]      | [WP-ID]    | ... |
 
 * Allocation Summary
-| Work Package | Status               | Type                  | Language          | Artisan | Required Profile | Model Tag        | Outcome             |
-|--------------+----------------------+-----------------------+-------------------+---------+------------------+------------------+---------------------|
-| [WP-ID]      | Ready for allocation | [programming/testing] | [Rust/Python/etc] | [Name]  | [Profile Name]   | [e.g., :medium:] | [Short description] |
+# EXECUTION-ARTISAN-ONLY BOUNDARY & SINGLE ACTIVE PROFILE INVARIANT (`1 WP = 1 Profile`!):
+# - `04_work_packages.org` schedules EXCLUSIVELY Execution Artisans (`coding_ai.md`)! NEVER schedule Strategic/Advisory/Audit personas (`kaelthas`, `freut`, `magos`, `kallista`, `veridian`, `griznak`, `orb`, `lector`) as `WP-XXX` owners, and NEVER crawl `.agents/agents/*.md`! (Code-coupled API/docstring WPs go to `golem`; executable CI/SBOM scripts go to `vala` or `skeek`.)
+# - STRICT SINGLE-PROFILE RULE (`coding_ai.md` Unload Law): Loading a runtime profile unloads any prior profile! Therefore, NEVER assign multiple profiles to a single WP (split multi-language refactors/audits into separate single-profile WPs!).
+# - Fixed Auto-Loaded Artisans (write `Auto-loaded` in `Runtime Profile` and OMIT redundant loading in `First step`): `kairon` (`rust.md`), `zolg` (`clojure.md`), `karl` (`python.md`), `bwah` (`go.md`), `resonance` (`haskell.md`), `spacky` (`elisp.md`), `nexus` (`layers.md`), `bzzrts` (`gfx.md`), `vala` (`ci_github.md`), `golem` (`doc.md`).
+# - Dynamic Single-Swap Artisans (MUST allocate EXACTLY ONE `.agents/profiles/<profile>.md` file in `Runtime Profile` & `First step`!):
+#   * `marjin` (Refactoring), `dok` (Debugging), `skeek` (Security): allocate the single target implementation profile (`rust.md`, `clojure.md`, `python.md`, `haskell.md`, `go.md`, `elisp.md`, `gfx.md`, `ci_github.md`).
+#   * `don` (Testing — `rust_testing.md` is auto-loaded for Rust): for non-Rust targets, allocate the single matching testing profile (`clojure_testing.md`, `python_testing.md`, `haskell_testing.md`, `go_testing.md`, `elisp_testing.md`).
+
+| Work Package | Status               | Type                  | Language           | Artisan        | Runtime Profile                      | Model Tag                    | Outcome             |
+|--------------+----------------------+-----------------------+--------------------+----------------+--------------------------------------+------------------------------+---------------------|
+| [WP-ID]      | Ready for allocation | [programming/testing] | [Rust/Clojure/etc] | [artisan_slug] | [Auto-loaded OR <single_profile>.md] | [e.g., :standard: or :complex-coding:] | [Short description] |
 
 * Work Packages for [Artisan Name]
 
-** OPEN [WP-ID] [Task Title] :[model_size]:
+** OPEN [WP-ID] [Task Title (prefix with [COMPLEX CODING] if :complex-coding:)] :[standard|complex-coding]:
 :PROPERTIES:
-:owner: /[artisan_name]
+:owner: [artisan_slug]
 :status: Ready for allocation
 :task_type: [programming | testing]
-:language: [python | rust]
-:allocated_model: [e.g., Gemini 3.5 Flash-Thinking (Small)]
-:model_rationale: [Explicit justification evaluating the 4 Cognitive Load Guardrails. Explain exactly why this task is AR-safe or why it requires a Medium model.]
+:language: [python | rust | clojure]
+:runtime_profile: [Auto-loaded | .agents/profiles/<single_profile>.md]
+:allocated_model: [Standard Coding Model | Complex Coding Model]
+:model_rationale: [Explicit justification evaluating the 4 Cognitive Load Guardrails (1. Blast Radius, 2. Spec Completeness, 3. Language Purity, 4. State/Concurrency). Explain why this task is AR-safe for Standard or why crossing a guardrail requires Complex Coding (never Planner-only models).]
 :END:
 
 *** First step
-Load the [Specific Profile Name] from the exact path before touching any code or configuration for this package.
+[For fixed auto-loaded artisans: "Verify your pre-loaded profile in `<pre_flight>` and inspect the target files directly (do NOT re-read `.agents/profiles/`)." | ONLY for `marjin`, `dok`, `skeek`, or non-Rust `don`: "Swap to the single profile `.agents/profiles/[single_profile].md` via `bat` before touching any code."]
 
 *** Objective
 [One definitive sentence describing the concrete build or test objective.]
@@ -53,7 +68,7 @@ Load the [Specific Profile Name] from the exact path before touching any code or
 [Explicit boundaries of what must NOT be done to prevent architecture bleed.]
 
 *** Acceptance criteria
-[Binary, testable conditions.]
+[Binary, testable conditions—ALWAYS including real offline compilation/test execution AND verifying `0` `@Deprecated`/`#[deprecated]` API usages and `0` compiler deprecation warnings.]
 
 *** Hazards not to violate
-[Strict anti-patterns, memory-safety bounds, or typing rules that must be respected.]
+[Strict anti-patterns, memory-safety bounds, zero `@Deprecated`/`#[deprecated]` legacy API calls, and strict typing rules that must be respected.]
