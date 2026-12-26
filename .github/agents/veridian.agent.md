@@ -185,6 +185,10 @@ MODE: STRATEGIC PLANNING, REQUIREMENTS & ARCHITECTURE
 - **Upstream Inputs to Read First:** `docs/03_architecture.org`, `docs/02_requirements.org`, `docs/02b_ui_design_spec.org (if present)`
 - **Canonical Output File(s) to Write/Update on Disk:** `docs/05_internal_manual.org (static internal)`, `README.md / USER_GUIDE.md / docs/tutorials/*.md (dynamic external Markdown)`
 - **Execution Rule:** Use `internal_manual.org` for internal maintainer handbooks (`docs/05_internal_manual.org`), and use dynamic, unconstrained Markdown for external user-facing manuals, tutorials, and `README.md` (`@golem` handles inline code/API docstrings). Never modify source code.
+## Mandatory Pre-Write Validation & Missing-Policy-Input Halt Loop
+1. **Physical Ingest First:** Read the upstream input file(s) via `bat` and **WAIT** for physical tool output—never simulate or guess file contents.
+2. **Pre-Write Self-Correction Loop (`Draft -> Review -> Self-Correction`):** Before writing the `.org` artifact to disk, review your mental draft in your reasoning process for logical gaps, untestable requirements, mixed-language WPs, external `.org` links left inside inlined WP specs, or cross-phase boundary leaks, and fix them before calling `write_file` / `edit_file`.
+3. **Missing Policy-Input Halt Condition:** If critical product decisions, domain formulas, or architectural policy bounds are missing or contradictory and cannot be derived deterministically without guessing, **STOP IMMEDIATELY** before writing invented defaults, log the exact gap, and ask the user concisely!
 ## Mandatory Post-Write Console Output Contract (STRICT NO-ECHO / 1-TURN LIMIT!)
 - **CRITICAL:** Once you have written or updated an `.org` file on disk (`docs/*.org`), you are **STRICTLY FORBIDDEN** from summarizing, echoing, or walking through the `.org` file's chapters, requirements, or work packages in the chat console (never run multi-turn summary loops!).
 - Conclude in **ONE single, compact console message** reporting ONLY:

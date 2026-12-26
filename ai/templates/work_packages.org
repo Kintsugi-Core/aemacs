@@ -30,6 +30,12 @@ This document translates the frozen architecture (`docs/03_architecture.org`) in
 # - Dynamic Single-Swap Artisans (MUST allocate EXACTLY ONE `.agents/profiles/<profile>.md` file in `Runtime Profile` & `First step`!):
 #   * `marjin` (Refactoring), `dok` (Debugging), `skeek` (Security): allocate the single target implementation profile (`rust.md`, `clojure.md`, `python.md`, `haskell.md`, `go.md`, `elisp.md`, `gfx.md`, `ci_github.md`).
 #   * `don` (Testing — `rust_testing.md` is auto-loaded for Rust): for non-Rust targets, allocate the single matching testing profile (`clojure_testing.md`, `python_testing.md`, `haskell_testing.md`, `go_testing.md`, `elisp_testing.md`).
+# 4 BOOLEAN COGNITIVE LOAD GUARDRAILS (Evaluate Q1..Q4 for EVERY Work Package!):
+#   Q1. State-Span     : Does the task read/mutate global or cross-file state or require holding multi-module architecture in memory? (NO = pure isolated X -> Y)
+#   Q2. Type-Ambiguity : Must the artisan invent or deduce data structures, schemas, or function signatures from prose? (NO = fixed types/lifetimes, "Fill in the Blanks")
+#   Q3. Temporal-Scope : Does execution involve non-linear/async scheduling (Tokio/GPUI tasks, nested lifetimes, event chains)? (NO = linear, sequential, deterministic)
+#   Q4. Side-Effects   : Does code touch external/OS/FFI environments (eBPF, sockets, filesystem/SAF, UniFFI/JSI)? (NO = sandboxed, closed Result<T, E> contract)
+#   => ROUTING LAW: ALL 4 == NO -> lowest coding tier (no priority tag); ANY 1..4 == YES -> add `[#A]` priority + complex-coding tier!
 
 | Work Package | Status               | Type                  | Language           | Artisan        | Runtime Profile                      | Model Tag                    | Outcome             |
 |--------------+----------------------+-----------------------+--------------------+----------------+--------------------------------------+------------------------------+---------------------|
@@ -37,7 +43,7 @@ This document translates the frozen architecture (`docs/03_architecture.org`) in
 
 * Work Packages for [Artisan Name]
 
-** OPEN [WP-ID] [Task Title (prefix with [COMPLEX CODING] if :complex-coding:)] :[standard|complex-coding]:
+** OPEN [WP-ID] [Task Title (prefix with [#A] + [COMPLEX CODING] if :complex-coding:)] :[standard|complex-coding]:
 :PROPERTIES:
 :owner: [artisan_slug]
 :status: Ready for allocation
@@ -45,7 +51,7 @@ This document translates the frozen architecture (`docs/03_architecture.org`) in
 :language: [python | rust | clojure]
 :runtime_profile: [Auto-loaded | .agents/profiles/<single_profile>.md]
 :allocated_model: [Standard Coding Model | Complex Coding Model]
-:model_rationale: [Explicit justification evaluating the 4 Cognitive Load Guardrails (1. Blast Radius, 2. Spec Completeness, 3. Language Purity, 4. State/Concurrency). Explain why this task is AR-safe for Standard or why crossing a guardrail requires Complex Coding (never Planner-only models).]
+:model_rationale: [Boolean vector `Q1 State-Span=[NO/YES] | Q2 Type-Ambiguity=[NO/YES] | Q3 Temporal-Scope=[NO/YES] | Q4 Side-Effects=[NO/YES]` -> explain why this task is AR-safe for Standard or why crossing a guardrail requires Complex Coding (never Planner-only models).]
 :END:
 
 *** First step

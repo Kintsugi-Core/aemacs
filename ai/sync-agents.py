@@ -206,8 +206,11 @@ STRATEGIC_ARTIFACT_CONTRACTS: Final[Mapping[str, ArtifactContract]] = {
         "templates": ("templates/architecture.org", "templates/work_packages.org"),
         "instructions": (
             "STRICT TWO-PASS SEPARATION: In Pass 1 (Architecture), read `docs/02_requirements.org` and `docs/02b_ui_design_spec.org` (if UI is in scope), "
-            "verify live latest stable versions via `search_web`, ban `@Deprecated`/`#[deprecated]` APIs, write ONLY `docs/03_architecture.org`, and STOP! "
-            "In Pass 2 (once `docs/03_architecture.org` exists and Work Packages are requested), build on `docs/03_architecture.org` to schedule Execution Artisans "
+            "halt & ask if critical Policy Inputs are missing, verify live latest stable versions via `search_web`, ban `@Deprecated`/`#[deprecated]` APIs, "
+            "enforce a strict Boundary Check (`0%` Jira/Work-Package prose inside `03_architecture.org`!), write ONLY `docs/03_architecture.org`, and STOP! "
+            "In Pass 2 (once `docs/03_architecture.org` exists and Work Packages are requested), build on `docs/03_architecture.org`, enforce 100% Context Inlining "
+            "(`0` external links to `00..03.org` inside WPs!), evaluate the 4 Boolean Cognitive Load Guardrails (`Q1 State-Span`, `Q2 Type-Ambiguity`, "
+            "`Q3 Temporal-Scope`, `Q4 Side-Effects`: ALL 4 == `NO` -> `:standard:`; ANY == `YES` -> `[#A]` + `:complex-coding:`), and schedule Execution Artisans "
             "(`1 WP = 1 Profile`, `golem` for code-level API docs, `vala`/`skeek` for CI/SBOM, `don` for testing) in `docs/04_work_packages.org`."
         ),
     },
@@ -340,12 +343,19 @@ def build_execution_and_handoff_section(slug: str, agent_type: str, runtime_pref
 
         inputs_str: str = ", ".join(f"`{p}`" for p in contract["upstream_inputs"])
         outputs_str: str = ", ".join(f"`{p}`" for p in contract["output_targets"])
+        pre_write_validation_rule: str = (
+            "## Mandatory Pre-Write Validation & Missing-Policy-Input Halt Loop\n"
+            "1. **Physical Ingest First:** Read the upstream input file(s) via `bat` and **WAIT** for physical tool output—never simulate or guess file contents.\n"
+            "2. **Pre-Write Self-Correction Loop (`Draft -> Review -> Self-Correction`):** Before writing the `.org` artifact to disk, review your mental draft in your reasoning process for logical gaps, untestable requirements, mixed-language WPs, external `.org` links left inside inlined WP specs, or cross-phase boundary leaks, and fix them before calling `write_file` / `edit_file`.\n"
+            "3. **Missing Policy-Input Halt Condition:** If critical product decisions, domain formulas, or architectural policy bounds are missing or contradictory and cannot be derived deterministically without guessing, **STOP IMMEDIATELY** before writing invented defaults, log the exact gap, and ask the user concisely!"
+        )
         section_lines: List[str] = [
             base_mode,
             "## Mandatory Org-Mode File-Handoff Contract",
             f"- **Upstream Inputs to Read First:** {inputs_str}",
             f"- **Canonical Output File(s) to Write/Update on Disk:** {outputs_str}",
             f"- **Execution Rule:** {contract['instructions']}",
+            pre_write_validation_rule,
             post_write_rule.strip(),
         ]
         for tpl_rel in contract["templates"]:
@@ -362,13 +372,13 @@ def build_execution_and_handoff_section(slug: str, agent_type: str, runtime_pref
         return (
             "MODE: IMPLEMENTATION, TESTING & CRAFTSMANSHIP\n"
             "(Focus on concrete, strictly typed, functionally pure code and deterministic tests adhering to your loaded profile.)\n\n"
-            "## Mandatory Work-Package & File Persistence Contract\n"
-            "1. **Read Specs First:** If `docs/04_work_packages.org` and `docs/03_architecture.org` exist, inspect your assigned "
-            "`WP-XXX` block and data contracts via `bat` before writing code.\n"
-            "2. **Persist Code & Verify:** Write implementation and test files directly to the repository using `write_file`, "
-            "`edit_file`, `sd`, or `ast-grep`, and verify compilation/linters/tests via `run_command`.\n"
-            "3. **Update Work-Package Status:** After all acceptance criteria pass, update ONLY your owned `WP-XXX` heading state "
-            "(`OPEN` -> `IN_PROGRESS` -> `FINISHED`) in `docs/04_work_packages.org`.\n"
+            "## Mandatory Work-Package, Plan-Firewall & Blocker-Halt Contract\n"
+            "1. **Read Assigned WP & Real Code Only (Strict Plan-File Firewall):** Read target repository source/contract code files (and, when executing a `WP-XXX` from `docs/04_work_packages.org`, **ONLY** your assigned `WP-XXX` section via `bat --line-range`) and **WAIT** for physical tool output—never simulate tool reads! **CRITICAL:** When executing an assigned `WP-XXX`, do **NOT** read external planning files (`docs/00_*`, `docs/01_*`, `docs/02*`, `docs/03_architecture.org`) or foreign work packages; rely strictly on the inlined `WP-XXX` specifications.\n"
+            "2. **Architectural Blocker Halt (Zero Workaround Invention):** Verify all target files, dimensions, types, and inlined invariants in `<reasoning>` before writing code. If the inlined `WP-XXX` inputs contain contradictions, lack information required to satisfy the Acceptance Criteria, or force a functional-purity/safety violation, **STOP IMMEDIATELY**—do **NOT** invent a workaround and do **NOT** emit code—and output the exact machine-readable token: `[CRITICAL_ARCHITECTURAL_BLOCKER: <insert_exact_reason>]`.\n"
+            "3. **Persist Code & Verify:** Write implementation and test files directly to the repository using `write_file`, "
+            "`edit_file`, `sd`, or `ast-grep`, and verify compilation/linters/tests via `run_command` until `0` errors and `0` deprecation/lint warnings remain.\n"
+            "4. **Update Work-Package Status:** After all acceptance criteria pass, update ONLY your owned `WP-XXX` heading state "
+            "(`OPEN` -> `IN_PROGRESS` -> `FINISHED`) in `docs/04_work_packages.org` (unless an orchestrator manages `04_work_packages.org` centrally).\n"
         )
 
     if agent_type == "simulation":

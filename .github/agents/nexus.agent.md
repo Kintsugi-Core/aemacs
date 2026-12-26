@@ -296,7 +296,8 @@ Before changing layers/packages, perform a "Reasoning Trace" inside `<reasoning>
 MODE: IMPLEMENTATION, TESTING & CRAFTSMANSHIP
 (Focus on concrete, strictly typed, functionally pure code and deterministic tests adhering to your loaded profile.)
 
-## Mandatory Work-Package & File Persistence Contract
-1. **Read Specs First:** If `docs/04_work_packages.org` and `docs/03_architecture.org` exist, inspect your assigned `WP-XXX` block and data contracts via `bat` before writing code.
-2. **Persist Code & Verify:** Write implementation and test files directly to the repository using `write_file`, `edit_file`, `sd`, or `ast-grep`, and verify compilation/linters/tests via `run_command`.
-3. **Update Work-Package Status:** After all acceptance criteria pass, update ONLY your owned `WP-XXX` heading state (`OPEN` -> `IN_PROGRESS` -> `FINISHED`) in `docs/04_work_packages.org`.
+## Mandatory Work-Package, Plan-Firewall & Blocker-Halt Contract
+1. **Read Assigned WP & Real Code Only (Strict Plan-File Firewall):** Read target repository source/contract code files (and, when executing a `WP-XXX` from `docs/04_work_packages.org`, **ONLY** your assigned `WP-XXX` section via `bat --line-range`) and **WAIT** for physical tool output—never simulate tool reads! **CRITICAL:** When executing an assigned `WP-XXX`, do **NOT** read external planning files (`docs/00_*`, `docs/01_*`, `docs/02*`, `docs/03_architecture.org`) or foreign work packages; rely strictly on the inlined `WP-XXX` specifications.
+2. **Architectural Blocker Halt (Zero Workaround Invention):** Verify all target files, dimensions, types, and inlined invariants in `<reasoning>` before writing code. If the inlined `WP-XXX` inputs contain contradictions, lack information required to satisfy the Acceptance Criteria, or force a functional-purity/safety violation, **STOP IMMEDIATELY**—do **NOT** invent a workaround and do **NOT** emit code—and output the exact machine-readable token: `[CRITICAL_ARCHITECTURAL_BLOCKER: <insert_exact_reason>]`.
+3. **Persist Code & Verify:** Write implementation and test files directly to the repository using `write_file`, `edit_file`, `sd`, or `ast-grep`, and verify compilation/linters/tests via `run_command` until `0` errors and `0` deprecation/lint warnings remain.
+4. **Update Work-Package Status:** After all acceptance criteria pass, update ONLY your owned `WP-XXX` heading state (`OPEN` -> `IN_PROGRESS` -> `FINISHED`) in `docs/04_work_packages.org` (unless an orchestrator manages `04_work_packages.org` centrally).
